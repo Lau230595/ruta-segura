@@ -85,3 +85,4 @@ Los datos se guardan en el navegador de cada equipo (localStorage). Descárgalos
 
 - La tipografía Lexend se descarga de Google Fonts; sin internet el juego funciona igual con una fuente del sistema.
 - Las normas citadas provienen del TUO del Reglamento Nacional de Tránsito (D.S. N.° 016-2009-MTC): Art. 49, 57, 58, 60, 63, 64, 65, 68, 70, 77 y 162 (modificado por D.S. 025-2021-MTC), e infracciones M25 y G28. El examen usa preguntas propias basadas en esas normas; para estudiar, complementar con el balotario oficial del MTC.
+Proyecto IHC 2026
