@@ -343,3 +343,238 @@ body.drive .hgroup:has(#quesoBox){display:none !important}
   #speedo{top:calc(var(--hud) + 168px);bottom:auto}
   #beltBtn{bottom:auto;top:calc(var(--hud) + 250px)}
 }
+
+
+
+/* =========================================================
+   ACCESIBILIDAD E INCLUSIÓN
+   ========================================================= */
+
+/* ---------- Opciones generales ---------- */
+.a11y-title{font-size:clamp(18px,2.6vh,26px);margin:22px 0 5px;color:var(--yellow)}
+.a11y-description{display:block;width:100%;padding:0;margin:0 0 14px;background:transparent;color:#E0B93F;font-size:14px;line-height:1.5}
+.a11y-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.a11y-option,.a11y-speed-option{
+  display:flex;align-items:center;gap:12px;min-width:0;padding:14px;
+  background:#E8EAED;color:#20252B;border:2px solid #C8CDD3;border-radius:14px;
+  box-shadow:0 3px 0 rgba(0,0,0,.12);cursor:pointer;
+  transition:background .18s,border-color .18s;
+}
+.a11y-option{text-align:left}
+.a11y-option:hover,.a11y-speed-option:hover{background:#F4F5F6;border-color:var(--yellow-d)}
+.a11y-option.on,.a11y-speed-option.on{background:#FFF3C4;color:#20252B;border:2px solid #D6A900}
+.a11y-option-icon{flex-shrink:0;width:42px;height:42px;display:grid;place-items:center;border-radius:11px;background:#D5D9DE;font-size:25px}
+.a11y-option.on .a11y-option-icon{background:#FFE28A}
+.a11y-option-text{display:flex;flex:1;flex-direction:column;gap:4px;min-width:0}
+.a11y-option-text b,.a11y-speed-option b{font-size:14px}
+.a11y-option-text small,.a11y-speed-option small{color:#505963;font-size:12px;line-height:1.4}
+.a11y-state{flex-shrink:0;padding:5px 8px;border-radius:8px;background:#D0D5DB;color:#303740;font-size:11px;font-weight:700}
+.a11y-option.on .a11y-state{background:var(--yellow);color:#14171A}
+.a11y-option:focus-visible,.a11y-speed-option:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.a11y-option:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}
+
+/* ---------- Velocidad del juego ---------- */
+.a11y-speed{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0 24px}
+.a11y-speed-option{
+  position:relative;min-height:100px;padding:15px 10px;
+  flex-direction:column;justify-content:center;align-items:center;gap:9px;
+  box-shadow:0 4px 0 #B8BEC6;
+}
+.a11y-speed-option b{font-size:17px;font-weight:800;letter-spacing:.3px}
+.a11y-speed-option small{display:inline-block;padding:5px 13px;border-radius:20px;background:#D1D6DD;color:#27313B;font-size:14px;font-weight:800}
+.a11y-speed-option.on{box-shadow:0 4px 0 #B58D00}
+.a11y-speed-option.on small{background:#F5D66F;color:#493600;font-weight:800}
+.a11y-speed-option.on::after{content:"✓";position:absolute;top:7px;right:10px;font-size:15px;font-weight:900;color:#795900}
+
+/* ---------- Texto grande ---------- */
+body.a11y-big .a11y-option-text b,
+body.a11y-big .a11y-speed-option b{font-size:17px}
+body.a11y-big .a11y-option-text small,
+body.a11y-big .a11y-speed-option small{font-size:14px}
+body.a11y-big .a11y-option{padding:17px}
+body.a11y-big #signalText{font-size:1.35rem!important;line-height:1.5}
+body.a11y-big #signal small{font-size:1.05rem!important}
+body.a11y-big #toast{font-size:1.2rem!important;line-height:1.5}
+body.a11y-big #tutorial,
+body.a11y-big .lnorm,
+body.a11y-big .lwhy{font-size:1.15rem!important;line-height:1.6}
+body.a11y-big .extext{font-size:1.2rem!important;line-height:1.5}
+body.a11y-big .exopt{font-size:1.1rem!important;padding:14px!important}
+body.a11y-big .hlabel{font-size:.95rem!important}
+body.a11y-big #speedo .spv b{font-size:1.5rem!important}
+body.a11y-big .panel p{line-height:1.6}
+body.a11y-big .panel h2,
+body.a11y-big .panel h3{line-height:1.4}
+
+/* ---------- Reducir movimiento ---------- */
+body.a11y-calm *,
+body.a11y-calm *::before,
+body.a11y-calm *::after{
+  scroll-behavior:auto!important;
+  animation-duration:.01ms!important;
+  animation-iteration-count:1!important;
+  transition-duration:.01ms!important;
+}
+
+/* =========================================================
+   ALTO CONTRASTE
+   ========================================================= */
+
+body.a11y-contrast{color:#FFF}
+
+/* Paneles y opciones */
+body.a11y-contrast .panel,
+body.a11y-contrast .ccard,
+body.a11y-contrast .a11y-option,
+body.a11y-contrast .a11y-speed-option{
+  background:#111;color:#FFF;border:2px solid #FFF;
+}
+body.a11y-contrast .a11y-option.on,
+body.a11y-contrast .a11y-speed-option.on{
+  background:#242424;border:3px solid #FFE600;color:#FFF;
+}
+body.a11y-contrast .a11y-title{color:#FFE600}
+body.a11y-contrast .a11y-description,
+body.a11y-contrast .a11y-option-text small,
+body.a11y-contrast .a11y-speed-option small{color:#FFF}
+body.a11y-contrast .a11y-state{background:#FFF;color:#000}
+body.a11y-contrast .a11y-option.on .a11y-state{background:#FFE600;color:#000}
+body.a11y-contrast .a11y-speed-option small{background:#FFF;color:#000}
+body.a11y-contrast .a11y-speed-option.on small{background:#FFE600;color:#000}
+
+/* ---------- Ventana de aprendizaje ---------- */
+body.a11y-contrast #sLesson .lnorm{
+  background:#000!important;color:#FFF!important;border:2px solid #FFF;
+}
+body.a11y-contrast #sLesson .lnorm small{color:#FFE600!important}
+body.a11y-contrast #sLesson .lwhy{color:#FFF!important}
+body.a11y-contrast #sLesson .lwhy b{color:#FFE600!important}
+
+/* ---------- Feedback y logros ---------- */
+body.a11y-contrast #toast{
+  background:#000!important;color:#FFF!important;border:3px solid #FFF!important;
+  border-radius:16px!important;padding:14px 22px!important;
+  font-weight:900!important;text-shadow:none!important;box-shadow:0 0 0 2px #000;
+}
+body.a11y-contrast #toast.ok{border-color:#00FF80!important}
+body.a11y-contrast #toast.warn{color:#FFE600!important;border-color:#FFE600!important}
+body.a11y-contrast #toast.bad{border-color:#FF5252!important}
+body.a11y-contrast #toast svg{color:inherit!important;stroke:currentColor}
+body.a11y-contrast #achv{
+  background:#000!important;color:#FFF!important;border:3px solid #FFE600!important;
+  box-shadow:0 0 0 2px #000;
+}
+body.a11y-contrast #achv small{color:#FFE600!important;opacity:1;font-weight:800}
+body.a11y-contrast #achv b{color:#FFF!important}
+body.a11y-contrast #achv .medal{background:#FFE600!important;border:2px solid #FFF}
+body.a11y-contrast #achv .medal svg{stroke:#000!important}
+
+/* ---------- Pantalla de resultados ---------- */
+body.a11y-contrast #sResults #rLevel,
+body.a11y-contrast #sResults #rSub,
+body.a11y-contrast #sResults #rPos,
+body.a11y-contrast #sResults .rhead{color:#FFF!important}
+body.a11y-contrast #sResults #rTitle{color:#FFE600!important}
+
+/* Estadísticas */
+body.a11y-contrast #sResults .stats .stat{
+  background:#000!important;color:#FFF!important;
+  border:2px solid #FFF!important;border-radius:18px;
+}
+body.a11y-contrast #sResults .stats .stat b{color:#FFE600!important;font-weight:900}
+body.a11y-contrast #sResults .stats #rOk{color:#00FF75!important}
+body.a11y-contrast #sResults .stats #rBad{color:#FF5555!important}
+body.a11y-contrast #sResults .stats .stat span{color:#FFF!important;font-weight:700}
+
+/* Repaso, ranking y logros */
+body.a11y-contrast #sResults .card{
+  background:#000!important;color:#FFF!important;border:2px solid #FFF!important;
+}
+body.a11y-contrast #sResults .card h3,
+body.a11y-contrast #sResults .rank th{color:#FFE600!important}
+body.a11y-contrast #sResults .rlist,
+body.a11y-contrast #sResults .rlist li,
+body.a11y-contrast #sResults .rlist li span{color:#FFF!important}
+body.a11y-contrast #sResults .rank{color:#FFF!important;border-color:#777!important}
+body.a11y-contrast #sResults .rank th,
+body.a11y-contrast #sResults .rank td{border-color:#777!important}
+body.a11y-contrast #sResults .rank td{color:#FFF!important;background:#000!important}
+
+/* Alias */
+body.a11y-contrast #sResults #alias{
+  background:#000!important;color:#FFF!important;border:2px solid #FFF!important;
+}
+body.a11y-contrast #sResults #alias::placeholder{color:#CCC!important}
+body.a11y-contrast #sResults #aliasForm button{
+  background:#FFE600!important;color:#000!important;border:2px solid #FFF!important;
+}
+
+/* Consejo vial */
+body.a11y-contrast #sResults .tip{
+  background:#000!important;color:#FFF!important;border:2px solid #FFE600!important;
+}
+body.a11y-contrast #sResults .tip b{color:#FFE600!important}
+body.a11y-contrast #sResults .tip p{color:#FFF!important}
+body.a11y-contrast #sResults .tip svg{stroke:#FFE600!important}
+
+/* Botones de resultados */
+body.a11y-contrast #sResults .btn{
+  background:#000!important;color:#FFF!important;border:2px solid #FFF!important;
+}
+body.a11y-contrast #sResults .btn.primary{
+  background:#FFE600!important;color:#000!important;border:3px solid #FFF!important;
+}
+body.a11y-contrast #sResults .btn svg{color:inherit!important}
+body.a11y-contrast #sResults button:focus-visible,
+body.a11y-contrast #sResults input:focus-visible{
+  outline:3px solid #FFE600!important;outline-offset:3px;
+}
+
+/* ---------- Examen MTC ---------- */
+body.a11y-contrast #sExam #exFb{
+  background:#000!important;color:#FFF!important;border:2px solid #FFE600!important;
+  border-radius:14px;padding:14px 18px;font-weight:700;line-height:1.5;
+}
+body.a11y-contrast #sExam #exFb *{color:#FFF!important}
+body.a11y-contrast #sExam #exFb strong,
+body.a11y-contrast #sExam #exFb b{color:#FFE600!important}
+body.a11y-contrast #sExam #exNext{
+  background:#FFE600!important;color:#000!important;border:2px solid #FFF!important;
+}
+body.a11y-contrast #sExam #exClose{
+  background:#000!important;color:#FFE600!important;border:3px solid #FFF!important;
+}
+body.a11y-contrast #sExam #exClose svg{stroke:#FFE600!important}
+
+/* ---------- Ventana de controles ---------- */
+body.a11y-contrast #sControls .ccard,
+body.a11y-contrast #sControls .sitem{
+  background:#000!important;color:#FFF!important;border:2px solid #FFF;
+  box-shadow:0 0 0 1px #555;
+}
+body.a11y-contrast #sControls .ccard h3,
+body.a11y-contrast #sControls .sitem b{color:#FFE600!important;font-weight:800}
+body.a11y-contrast #sControls .ccard p,
+body.a11y-contrast #sControls .sitem span{color:#FFF!important}
+body.a11y-contrast #sControls .key{color:#FFE600!important;font-weight:800}
+
+/* Señales: conservar colores originales */
+body.a11y-contrast #sControls .dot{
+  background:#FFF!important;border:2px solid #FFE600;color:#000!important;overflow:hidden;
+}
+body.a11y-contrast #sControls .dot svg{
+  color:inherit;stroke:currentColor;filter:contrast(1.4);
+}
+body.a11y-contrast #sControls .phead h2{color:#FFE600!important}
+body.a11y-contrast #sControls .closebtn{
+  background:#000!important;color:#FFE600!important;border:3px solid #FFF!important;
+}
+body.a11y-contrast #sControls .closebtn svg{stroke:#FFE600!important;color:#FFE600!important}
+
+/* ---------- Adaptación a pantallas pequeñas ---------- */
+@media(max-width:450px){
+  .a11y-speed{gap:8px}
+  .a11y-speed-option{min-height:90px;padding:12px 5px}
+  .a11y-speed-option b{font-size:14px}
+  .a11y-speed-option small{font-size:12px;padding:4px 9px}
+}

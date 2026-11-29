@@ -386,16 +386,45 @@ function triggerAmbulance(road) {
    ========================================================= */
 const toastEl = $('toast'), flashEl = $('flash');
 function feedback(type, text, mult = 1) {
-  flashEl.style.setProperty('--fc', COLORS[type]);
-  flashEl.classList.remove('on'); void flashEl.offsetWidth; flashEl.classList.add('on');
+  const reduceMotion = window.RSA?.reduceMotion ?? false;
+
+  // Efecto visual de destello
+  if (!reduceMotion) {
+    flashEl.style.setProperty('--fc', COLORS[type]);
+    flashEl.classList.remove('on');
+    void flashEl.offsetWidth;
+    flashEl.classList.add('on');
+  } else {
+    flashEl.classList.remove('on');
+  }
+
+  // Notificación visual
   toastEl.className = type;
   toastEl.innerHTML = ICON[type] + '<span></span>';
   toastEl.lastChild.textContent = text;
-  void toastEl.offsetWidth; toastEl.classList.add('on');
-  g.fx = { type, t: 0.9 };
-  if (type === 'bad') g.shake = 0.4;
+  void toastEl.offsetWidth;
+  toastEl.classList.add('on');
+
+  // Efectos internos del juego
+  if (!reduceMotion) {
+    g.fx = { type, t: 0.9 };
+
+    if (type === 'bad') {
+      g.shake = 0.4;
+    }
+  } else {
+    g.fx = null;
+    g.shake = 0;
+  }
+
+  // Retroalimentación accesible: voz y vibración
+  window.RSA?.onFeedback(type, text);
+
+  // Se conserva el sonido original
   SFX[type](mult);
+  
 }
+
 const achvQueue = [];
 let achvBusy = false;
 function award(id) {
@@ -409,13 +438,32 @@ function pumpAchv() {
   if (achvBusy || !achvQueue.length) return;
   achvBusy = true;
   const el = $('achv'); $('achvTxt').textContent = achvQueue.shift();
-  el.classList.remove('on'); void el.offsetWidth; el.classList.add('on'); SFX.achv();
+  el.classList.remove('on');
+  void el.offsetWidth;
+  el.classList.add('on');
+
+  window.RSA?.speak('¡Logro desbloqueado! ' + el.textContent);
+
+  SFX.achv();
   setTimeout(() => { achvBusy = false; pumpAchv(); }, 3100);
 }
 function burst(x, y, n, colors) {
+  if (window.RSA?.reduceMotion) return;
+
   for (let i = 0; i < n; i++) {
-    const a = Math.random() * Math.PI * 2, sp = 120 + Math.random() * 260;
-    g.particles.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 120, t: 0.9 + Math.random() * 0.4, c: colors[i % colors.length], s: 5 + Math.random() * 5, r: Math.random() * 6 });
+    const a = Math.random() * Math.PI * 2;
+    const sp = 120 + Math.random() * 260;
+
+    g.particles.push({
+      x,
+      y,
+      vx: Math.cos(a) * sp,
+      vy: Math.sin(a) * sp - 120,
+      t: 0.9 + Math.random() * 0.4,
+      c: colors[i % colors.length],
+      s: 5 + Math.random() * 5,
+      r: Math.random() * 6
+    });
   }
 }
 function floatText(x, y, text, color) { g.floats.push({ x, y, text, color, t: 1.2 }); }
@@ -444,6 +492,13 @@ function showLesson(kind, why) {
   state = 'lesson'; clearKeys();
   const bar = $('lBar'); bar.classList.remove('run'); void bar.offsetWidth; bar.classList.add('run');
   show('lesson');
+  // Lectura accesible de la explicación educativa
+  window.RSA?.speak(
+    `${$('lTitle').textContent}. ` +
+    `${$('lNorm').textContent}. ` +
+    `${$('lWhy').textContent}. ` +
+    `Referencia normativa: ${$('lRef').textContent}`
+  );
   clearTimeout(lessonTimer); lessonTimer = setTimeout(closeLesson, 6000);
 }
 function closeLesson() {
@@ -462,6 +517,9 @@ function showNotif(road) {
   $('nTitle').textContent = m[0]; $('nMsg').textContent = m[1]; $('pb1').textContent = m[1];
   notif = { road, t: 5 };
   $('notif').classList.add('show'); SFX.notif(); log('distraccion_aparece', road);
+  window.RSA?.speak(
+    `Nueva notificación de ${m[0]}. ${m[1]}`
+  );
 }
 function hideNotif() { notif = null; $('notif').classList.remove('show'); }
 function resolveNotif(choice) {
@@ -478,12 +536,17 @@ function resolveNotif(choice) {
    8. ACTUALIZACIÓN PRINCIPAL
    ========================================================= */
 function update(dt) {
-  g.time += dt; g.play += dt;
-  updateTraffic(dt);
-  updateEffects(dt);
+  // Factor de velocidad configurado en accesibilidad
+  const step = dt * (window.RSA?.speed ?? 1);
 
-  if (g.distractT > 0) { g.distractT -= dt; if (g.distractT <= 0) $('phoneBig').classList.remove('show'); }
-  if (notif) { notif.t -= dt; $('nBar').style.width = Math.max(0, notif.t / 5 * 100) + '%'; if (notif.t <= 0) resolveNotif('ignorar'); }
+  g.time += step;
+  g.play += step;
+
+  updateTraffic(step);
+  updateEffects(step);
+
+  if (g.distractT > 0) { g.distractT -= step; if (g.distractT <= 0) $('phoneBig').classList.remove('show'); }
+  if (notif) { notif.t -= step; $('nBar').style.width = Math.max(0, notif.t / 5 * 100) + '%'; if (notif.t <= 0) resolveNotif('ignorar'); }
 
   // movimiento
   let dx = (keys.right ? 1 : 0) - (keys.left ? 1 : 0);
@@ -495,7 +558,7 @@ function update(dt) {
   }
   const speed = PLAYER_SPEED * (g.distractT > 0 ? 0.35 : 1);
   const prevX = player.x;
-  player.x += dx * speed * dt; player.y += dy * speed * dt;
+  player.x += dx * speed * step; player.y += dy * speed * step;
   player.x = Math.max(player.r, Math.min(WORLD_W - player.r, player.x));
   const inRoadNow = player.roadIdx !== -1;
   player.y = Math.max(inRoadNow ? CW_TOP + 4 : BAND_TOP + player.r, Math.min(inRoadNow ? CW_BOT - 4 : BAND_BOT - player.r, player.y));
@@ -528,11 +591,11 @@ function update(dt) {
     if (road.type === 'imprudente' && !road.triggered && !road.done && ps.s === 'green' && atCurb) triggerReckless(road);
     if (road.type === 'ambulancia' && !road.triggered && !road.done && player.roadIdx === -1 && dist > 0 && dist < 420 && ps.s !== 'red') triggerAmbulance(road);
     if (road.phone && !road.phoneShown && !road.done && !notif && player.roadIdx === -1 && dist > 130 && dist < 360) showNotif(road);
-    if (atCurb && !road.done) { road.waitT += dt; if (ps.s === 'red') road.waited = true; }
+    if (atCurb && !road.done) { road.waitT += step; if (ps.s === 'red') road.waited = true; }
     if (road.type === 'sinSemaforo') {
       const nearCw = player.y > CW_TOP - 30 && player.y < CW_BOT + 30;
       const waiting = player.roadIdx === -1 && nearCw && ((dist > 0 && dist < 170) || (player.x - (road.x + road.w) > 0 && player.x - (road.x + road.w) < 170));
-      if (waiting || player.roadIdx === road.i) road.yieldT += dt; else road.yieldT = Math.max(0, road.yieldT - dt * 2);
+      if (waiting || player.roadIdx === road.i) road.yieldT += step; else road.yieldT = Math.max(0, road.yieldT - step * 2);
     }
 
     const inside = player.x >= road.x && player.x <= road.x + road.w;
@@ -622,18 +685,42 @@ function update(dt) {
         }
       }
     }
-  } else player.inv -= dt;
+  } else player.inv -= step;
 
   if (player.x >= META_X) { g.score += 100; finish(true); return; }
-  if (g.fx) { g.fx.t -= dt; if (g.fx.t <= 0) g.fx = null; }
-  updateTutorial(dt);
+  if (g.fx) { g.fx.t -= step; if (g.fx.t <= 0) g.fx = null; }
+  updateTutorial(step);
   updateHud();
 }
 function updateEffects(dt) {
-  for (const p of g.particles) { p.t -= dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 520 * dt; p.r += dt * 8; }
+
+  // Desactivar efectos de movimiento innecesarios
+  if (window.RSA?.reduceMotion) {
+    g.particles = [];
+    g.floats = [];
+    g.shake = 0;
+    return;
+  }
+
+  // Actualizar partículas
+  for (const p of g.particles) {
+    p.t -= dt;
+    p.x += p.vx * dt;
+    p.y += p.vy * dt;
+    p.vy += 520 * dt;
+    p.r += dt * 8;
+  }
+
   g.particles = g.particles.filter(p => p.t > 0);
-  for (const f of g.floats) { f.t -= dt; f.y -= 50 * dt; }
+
+  // Actualizar textos flotantes
+  for (const f of g.floats) {
+    f.t -= dt;
+    f.y -= 50 * dt;
+  }
+
   g.floats = g.floats.filter(f => f.t > 0);
+
   if (g.shake > 0) g.shake -= dt;
 }
 
@@ -688,6 +775,8 @@ function updateHud() {
   $('signalStreet').textContent = si.street;
   $('signalText').textContent = si.text;
   $('signal').style.borderColor = si.color;
+  // Lectura accesible de señales y advertencias
+  window.RSA?.onSignal(si.street, si.text);
   $('mlRed').style.color = si.red ? '#FF3B30' : '#30353B';
   $('mlGreen').style.color = si.green || '#30353B';
 }
