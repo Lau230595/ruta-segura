@@ -81,6 +81,24 @@ Los datos se guardan en el navegador de cada equipo (localStorage). Descárgalos
 | Duración del semáforo | `js/juego.js` | `CYCLE`, `T_GREEN`, `T_AMBER` |
 | Colores de la interfaz | `css/estilos.css` | `:root` |
 
+### Accesibilidad e inclusión
+
+El juego incorpora un panel de accesibilidad dentro de **Controles**, que permite adaptar la experiencia a las necesidades de distintos usuarios, como niños, adultos mayores y personas con baja visión, dificultades auditivas o sensibilidad al movimiento.
+
+Las opciones disponibles son:
+
+- **Lectura en voz alta:** utiliza Web Speech API para comunicar avisos, estados del semáforo y explicaciones de las normas de tránsito.
+- **Vibración háptica:** proporciona patrones diferentes para indicar aciertos, precauciones e infracciones en dispositivos compatibles.
+- **Texto grande:** amplía los elementos de la interfaz para facilitar su lectura.
+- **Reducción de movimiento:** disminuye los destellos y las sacudidas de cámara, respetando también la preferencia de reducción de movimiento del sistema operativo.
+- **Alto contraste:** mejora la diferenciación visual mediante colores, bordes y textos de mayor contraste.
+- **Velocidad ajustable:** permite jugar a velocidad normal (100 %), pausada (75 %) o lenta (60 %).
+
+Las preferencias se guardan localmente en el dispositivo mediante `localStorage`, por lo que se mantienen al volver a ingresar desde el mismo navegador.
+
+Esta implementación se orienta a los principios de diseño centrado en el usuario de ISO 9241-210 y a las pautas de accesibilidad WCAG 2.2.
+
+
 ## Notas
 
 - La tipografía Lexend se descarga de Google Fonts; sin internet el juego funciona igual con una fuente del sistema.

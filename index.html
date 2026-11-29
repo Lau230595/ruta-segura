@@ -229,6 +229,94 @@
       <div class="sitem"><div class="dot" style="background:#E64A19"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/></svg></div><div><b>Imprudentes</b><span>Mira a ambos lados</span></div></div>
       <div class="sitem"><div class="dot" style="background:var(--purple)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div><div><b>Celular</b><span>Guárdalo al cruzar</span></div></div>
     </div>
+
+    <!-- Opciones de accesibilidad -->
+    <h3 class="a11y-title">Accesibilidad e inclusión</h3>
+    <p class="a11y-description">
+      Personaliza el juego según tus necesidades. Los cambios se guardan automáticamente.
+    </p>
+
+    <div class="a11y-grid">
+
+      <button type="button" class="a11y-option"
+        data-a11y="voz" role="switch" aria-checked="false">
+        <span class="a11y-option-icon">🔊</span>
+        <span class="a11y-option-text">
+          <b>Lectura en voz alta</b>
+          <small>Escucha señales, avisos y explicaciones.</small>
+        </span>
+        <span class="a11y-state">Activar</span>
+      </button>
+
+      <button type="button" class="a11y-option"
+        data-a11y="vibra" role="switch" aria-checked="true">
+        <span class="a11y-option-icon">📳</span>
+        <span class="a11y-option-text">
+          <b>Vibración</b>
+          <small>Recibe señales táctiles de aciertos y errores.</small>
+        </span>
+        <span class="a11y-state">Activar</span>
+      </button>
+
+      <button type="button" class="a11y-option"
+        data-a11y="grande" role="switch" aria-checked="false">
+        <span class="a11y-option-icon">🔎</span>
+        <span class="a11y-option-text">
+          <b>Texto grande</b>
+          <small>Aumenta el tamaño de indicadores y avisos.</small>
+        </span>
+        <span class="a11y-state">Activar</span>
+      </button>
+
+      <button type="button" class="a11y-option"
+        data-a11y="calma" role="switch" aria-checked="false">
+        <span class="a11y-option-icon">🌿</span>
+        <span class="a11y-option-text">
+          <b>Reducir movimiento</b>
+          <small>Evita destellos, partículas y sacudidas.</small>
+        </span>
+        <span class="a11y-state">Activar</span>
+      </button>
+
+      <button type="button" class="a11y-option"
+        data-a11y="contraste" role="switch" aria-checked="false">
+        <span class="a11y-option-icon">◐</span>
+        <span class="a11y-option-text">
+          <b>Alto contraste</b>
+          <small>Refuerza los colores, bordes y textos.</small>
+        </span>
+        <span class="a11y-state">Activar</span>
+      </button>
+
+    </div>
+
+    <h3 class="a11y-title">Velocidad del juego</h3>
+    <p class="a11y-description">
+      Ajusta el ritmo para tener más tiempo de reaccionar.
+    </p>
+
+    <div class="a11y-speed" role="radiogroup" aria-label="Velocidad del juego">
+
+      <button type="button" class="a11y-speed-option"
+        data-speed="1" role="radio" aria-checked="true">
+        <b>Normal</b>
+        <small>100 %</small>
+      </button>
+
+      <button type="button" class="a11y-speed-option"
+        data-speed="0.75" role="radio" aria-checked="false">
+        <b>Pausada</b>
+        <small>75 %</small>
+      </button>
+
+      <button type="button" class="a11y-speed-option"
+        data-speed="0.6" role="radio" aria-checked="false">
+        <b>Lenta</b>
+        <small>60 %</small>
+      </button>
+
+    </div>
+
     <button class="btn primary" data-close style="max-width:440px;align-self:center">Entendido</button>
   </div>
 </section>
@@ -415,5 +503,6 @@
 
 <script src="js/juego.js"></script>
 <script src="js/examen.js"></script>
+<script src="js/accesibilidad.js"></script>
 </body>
 </html>
