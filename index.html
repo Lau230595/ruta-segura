@@ -4,6 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#14171A">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="description" content="Ruta Segura: videojuego de seguridad vial urbana en Arequipa (IHC · EPIS · UNSA)">
 <title>Ruta Segura · Arequipa</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -191,7 +196,7 @@
     <p class="hint"><span class="only-keys">Pulsa <span class="key">ENTER</span> para jugar · </span><span id="starTotal">0 / 15 estrellas</span></p>
     <p id="rotate">Consejo: gira tu celular en horizontal para ver más camino.</p>
   </div>
-  <div id="footer"><span class="hide-sm">Feria de Proyectos · EPIS · UNSA</span><a id="docsLink" href="documentos.html">Documentos</a><button id="dataBtn">Datos IHC</button></div>
+  <div id="footer"><span class="hide-sm">Feria de Proyectos · EPIS · UNSA</span><a id="docsLink" href="documentos.html">Documentos</a><button id="installBtn" hidden>Instalar app</button><button id="dataBtn">Datos IHC</button></div>
 </section>
 
 <!-- ===================== Modal de Controles (Ayuda) ===================== -->
@@ -229,94 +234,29 @@
       <div class="sitem"><div class="dot" style="background:#E64A19"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/></svg></div><div><b>Imprudentes</b><span>Mira a ambos lados</span></div></div>
       <div class="sitem"><div class="dot" style="background:var(--purple)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div><div><b>Celular</b><span>Guárdalo al cruzar</span></div></div>
     </div>
-
-    <!-- Opciones de accesibilidad -->
-    <h3 class="a11y-title">Accesibilidad e inclusión</h3>
-    <p class="a11y-description">
-      Personaliza el juego según tus necesidades. Los cambios se guardan automáticamente.
-    </p>
-
-    <div class="a11y-grid">
-
-      <button type="button" class="a11y-option"
-        data-a11y="voz" role="switch" aria-checked="false">
-        <span class="a11y-option-icon">🔊</span>
-        <span class="a11y-option-text">
-          <b>Lectura en voz alta</b>
-          <small>Escucha señales, avisos y explicaciones.</small>
-        </span>
-        <span class="a11y-state">Activar</span>
-      </button>
-
-      <button type="button" class="a11y-option"
-        data-a11y="vibra" role="switch" aria-checked="true">
-        <span class="a11y-option-icon">📳</span>
-        <span class="a11y-option-text">
-          <b>Vibración</b>
-          <small>Recibe señales táctiles de aciertos y errores.</small>
-        </span>
-        <span class="a11y-state">Activar</span>
-      </button>
-
-      <button type="button" class="a11y-option"
-        data-a11y="grande" role="switch" aria-checked="false">
-        <span class="a11y-option-icon">🔎</span>
-        <span class="a11y-option-text">
-          <b>Texto grande</b>
-          <small>Aumenta el tamaño de indicadores y avisos.</small>
-        </span>
-        <span class="a11y-state">Activar</span>
-      </button>
-
-      <button type="button" class="a11y-option"
-        data-a11y="calma" role="switch" aria-checked="false">
-        <span class="a11y-option-icon">🌿</span>
-        <span class="a11y-option-text">
-          <b>Reducir movimiento</b>
-          <small>Evita destellos, partículas y sacudidas.</small>
-        </span>
-        <span class="a11y-state">Activar</span>
-      </button>
-
-      <button type="button" class="a11y-option"
-        data-a11y="contraste" role="switch" aria-checked="false">
-        <span class="a11y-option-icon">◐</span>
-        <span class="a11y-option-text">
-          <b>Alto contraste</b>
-          <small>Refuerza los colores, bordes y textos.</small>
-        </span>
-        <span class="a11y-state">Activar</span>
-      </button>
-
+    <h3 style="font-size:clamp(18px,2.6vh,26px)">Accesibilidad</h3>
+    <p style="margin:-8px 0 0;font-size:clamp(14px,1.9vh,17px);color:#3A3F45">Ajusta el juego a tus necesidades. Se guarda en este dispositivo.</p>
+    <div class="a11y-grid" role="group" aria-label="Opciones de accesibilidad">
+      <button class="a11y-opt" role="switch" aria-checked="false" data-a11y="voz">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+        <span><b>Leer en voz alta</b><small>Avisos, semáforo y lecciones</small></span><i class="sw" aria-hidden="true"></i></button>
+      <button class="a11y-opt" role="switch" aria-checked="false" data-a11y="vibra">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M3 8v8M21 8v8"/></svg>
+        <span><b>Vibración</b><small>Un patrón por tipo de aviso (celular)</small></span><i class="sw" aria-hidden="true"></i></button>
+      <button class="a11y-opt" role="switch" aria-checked="false" data-a11y="grande">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20 9 6l5 14M5.8 15h6.4M15 20l3-8 3 8M15.9 17.5h4.2"/></svg>
+        <span><b>Texto grande</b><small>Indicadores, avisos y lecciones</small></span><i class="sw" aria-hidden="true"></i></button>
+      <button class="a11y-opt" role="switch" aria-checked="false" data-a11y="calma">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 15c1.2 1 2.5 1.5 4 1.5s2.8-.5 4-1.5M9 9.5h.01M15 9.5h.01"/></svg>
+        <span><b>Sin destellos ni sacudidas</b><small>Para fotosensibilidad o mareo</small></span><i class="sw" aria-hidden="true"></i></button>
+      <button class="a11y-opt" role="switch" aria-checked="false" data-a11y="contraste">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg>
+        <span><b>Alto contraste</b><small>Bordes y textos más marcados</small></span><i class="sw" aria-hidden="true"></i></button>
+      <div class="a11y-speed" role="radiogroup" aria-label="Velocidad del juego">
+        <b>Velocidad del juego</b>
+        <div><button role="radio" aria-checked="true" data-speed="1">Normal</button><button role="radio" aria-checked="false" data-speed="0.75">Pausada</button><button role="radio" aria-checked="false" data-speed="0.6">Lenta</button></div>
+      </div>
     </div>
-
-    <h3 class="a11y-title">Velocidad del juego</h3>
-    <p class="a11y-description">
-      Ajusta el ritmo para tener más tiempo de reaccionar.
-    </p>
-
-    <div class="a11y-speed" role="radiogroup" aria-label="Velocidad del juego">
-
-      <button type="button" class="a11y-speed-option"
-        data-speed="1" role="radio" aria-checked="true">
-        <b>Normal</b>
-        <small>100 %</small>
-      </button>
-
-      <button type="button" class="a11y-speed-option"
-        data-speed="0.75" role="radio" aria-checked="false">
-        <b>Pausada</b>
-        <small>75 %</small>
-      </button>
-
-      <button type="button" class="a11y-speed-option"
-        data-speed="0.6" role="radio" aria-checked="false">
-        <b>Lenta</b>
-        <small>60 %</small>
-      </button>
-
-    </div>
-
     <button class="btn primary" data-close style="max-width:440px;align-self:center">Entendido</button>
   </div>
 </section>
@@ -426,6 +366,8 @@
       </button>
       <button id="menuBtn" class="btn">Menú</button>
     </div>
+    <button id="shareBtn" class="sharebtn" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg>Compartir mi resultado</button>
   </div>
 </section>
 
@@ -469,6 +411,15 @@
 </section>
 
 <!-- ===================== Datos IHC (modal del equipo) ===================== -->
+<section id="sEval" class="screen dim" aria-label="Evaluación con usuarios">
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="evTitle" style="width:min(860px,100%)">
+    <div class="evbar"><i id="evProg"></i></div>
+    <p id="evKicker" class="exmode">EVALUACIÓN</p>
+    <h2 id="evTitle" style="font-size:clamp(22px,3.6vh,34px)">Evaluación</h2>
+    <div id="evBody" class="evbody" aria-live="polite"></div>
+  </div>
+</section>
+
 <section id="sData" class="screen dim" aria-label="Datos IHC">
   <div class="panel" role="dialog" aria-modal="true" aria-labelledby="dTitle" style="width:min(1180px,100%)">
     <div class="phead">
@@ -491,6 +442,18 @@
     </div>
     <h3 style="font-size:clamp(18px,2.6vh,24px)">Métricas de usabilidad (IHC)</h3>
     <div id="dMetrics" class="mgrid"></div>
+    <h3 style="font-size:clamp(18px,2.6vh,24px)">Evaluación con usuarios: aprendizaje (pre/post) y usabilidad (SUS)</h3>
+    <div class="card evcard">
+      <button id="evSwitch" class="a11y-opt" role="switch" aria-checked="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>
+        <span><b>Modo evaluación de feria</b><small>Cada visitante responde 5 preguntas antes de jugar y, al terminar, las mismas + el cuestionario SUS</small></span><i class="sw" aria-hidden="true"></i></button>
+      <div id="evMetrics" class="mgrid"></div>
+      <div id="evBars" class="evbars" style="display:none">
+        <span>Antes de jugar</span><div><i id="evBarPre"></i></div><b id="evBarPreV"></b>
+        <span>Después de jugar</span><div><i id="evBarPost" class="post"></i></div><b id="evBarPostV"></b>
+      </div>
+      <button id="evExport" class="btn small">Descargar evaluaciones (CSV)</button>
+    </div>
     <h3 style="font-size:clamp(18px,2.6vh,24px)">Principios IHC aplicados en la interfaz</h3>
     <div class="ihc">
       <div><b>Heurísticas de Nielsen</b>Visibilidad del estado (HUD, racha e indicador del semáforo en tiempo real), control y libertad (pausa con ESC, salida con confirmación, saltar la tarjeta de nivel), prevención de errores, reconocimiento antes que recuerdo (teclas dibujadas en el tutorial) y ayuda para recuperarse de errores (micro-explicaciones con la norma).</div>
@@ -501,8 +464,12 @@
   </div>
 </section>
 
-<script src="js/juego.js"></script>
-<script src="js/examen.js"></script>
+<div id="offline" class="offline" role="status" hidden>Sin conexión: puedes seguir jugando</div>
+<div id="shareToast" class="sharetoast" role="status" aria-live="polite"></div>
 <script src="js/accesibilidad.js"></script>
+<script src="js/juego.js"></script>
+<script src="js/evaluacion.js"></script>
+<script src="js/pwa.js"></script>
+<script src="js/examen.js"></script>
 </body>
 </html>

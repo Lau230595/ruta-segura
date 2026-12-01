@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Afiche · Ruta Segura · Feria de Proyectos</title>
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700;800&display=swap" rel="stylesheet">
+<!-- Afiche A4 para imprimir y colocar en el stand. Imprimir con Ctrl+P / Cmd+P (A4, sin márgenes, con gráficos de fondo). -->
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0;background:#9AA0A6;font-family:Lexend,"Segoe UI",Roboto,system-ui,sans-serif;color:#14171A;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;margin:16px auto;background:#14171A;color:#fff;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.top{padding:18mm 16mm 10mm;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6mm}
+.logo{width:34mm;height:34mm}
+h1{margin:0;font-size:22mm;letter-spacing:2mm;line-height:1;font-weight:800}
+.sub{margin:0;font-size:6.2mm;color:#FFC400;font-weight:700}
+.claim{margin:0;font-size:5mm;color:#C9CDD1;max-width:160mm}
+.mid{flex:1;background:#FFC400;color:#14171A;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6mm;padding:10mm 16mm}
+.qr{width:92mm;height:92mm;background:#fff;padding:5mm;border-radius:6mm;border:2mm solid #14171A}
+.qr svg{width:100%;height:100%;display:block}
+.scan{margin:0;font-size:9mm;font-weight:800}
+.url{margin:0;font-size:5.4mm;font-weight:700}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm;padding:10mm 16mm 8mm}
+.modes div{border:0.8mm solid #FFC400;border-radius:4mm;padding:4mm;text-align:center}
+.modes b{display:block;font-size:5.6mm;color:#FFC400}
+.modes span{font-size:3.8mm;color:#E3E5E8}
+.foot{padding:0 16mm 10mm;text-align:center;font-size:3.6mm;color:#9AA0A6}
+.bar{position:fixed;top:12px;right:12px;display:flex;gap:8px}
+.bar button,.bar a{font:inherit;font-weight:700;font-size:16px;padding:12px 18px;border-radius:12px;border:3px solid #14171A;background:#FFC400;color:#14171A;text-decoration:none;cursor:pointer}
+@media print{html,body{background:#14171A}.page{margin:0;box-shadow:none}.bar{display:none}}
+</style>
+</head>
+<body>
+<div class="bar"><a href="documentos.html">Volver</a><button onclick="print()">Imprimir afiche</button></div>
+<div class="page">
+  <div class="top">
+    <svg class="logo" viewBox="0 0 120 120" aria-hidden="true">
+      <rect x="22" y="22" width="76" height="76" rx="14" transform="rotate(45 60 60)" fill="#FFC400" stroke="#fff" stroke-width="5"/>
+      <path d="M42 76 C 54 76, 50 58, 60 58 S 68 44, 78 44" fill="none" stroke="#14171A" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="42" cy="76" r="7" fill="#14171A"/><circle cx="78" cy="44" r="7" fill="#14171A"/>
+    </svg>
+    <h1>RUTA SEGURA</h1>
+    <p class="sub">Cruza Arequipa respetando las normas de tránsito</p>
+    <p class="claim">Un videojuego para aprender a decidir bien en la calle: como peatón, como conductor y en el examen de reglas.</p>
+  </div>
+  <div class="mid">
+    <div id="qrBox" class="qr" role="img" aria-label="Código QR para jugar Ruta Segura"></div>
+    <p class="scan">Escanea y juega gratis</p>
+    <p class="url">ruta-segura-woad.vercel.app</p>
+  </div>
+  <div class="modes">
+    <div><b>Peatón</b><span>5 niveles: semáforos, combis, ambulancias, noche y lluvia</span></div>
+    <div><b>Conductor</b><span>Examen práctico con nota: cinturón, velocidad, PARE y cebras</span></div>
+    <div><b>Examen MTC</b><span>Práctica y simulacro de 40 preguntas sobre el Reglamento</span></div>
+  </div>
+  <p class="foot">Proyecto de Interacción Humano-Computador · Escuela Profesional de Ingeniería de Sistemas · UNSA · Funciona en celular, tablet y computadora, incluso sin internet.</p>
+</div>
+<script src="js/vendor/qrcode.js"></script>
+<script>
+try { const q = qrcode(0, 'M'); q.addData('https://ruta-segura-woad.vercel.app'); q.make();
+  document.getElementById('qrBox').innerHTML = q.createSvgTag({ cellSize: 8, margin: 2, scalable: true }); } catch (e) {}
+</script>
+</body>
+</html>

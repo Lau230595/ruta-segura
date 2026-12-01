@@ -48,6 +48,11 @@ table{width:100%;border-collapse:collapse;background:#fff;border-radius:18px;ove
 th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line)}
 th{background:var(--ink);color:#fff;font-weight:600}
 footer{background:var(--ink);color:#C9CDD1;font-size:14px;padding:22px 0}
+.share{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px}
+.qr{width:220px;height:220px;background:#fff;padding:8px;border:3px solid var(--ink);border-radius:16px}
+.qr svg{width:100%;height:100%;display:block}
+.share ul{margin:0;padding-left:20px;color:#3A3F45}
+@media (max-width:700px){.share{grid-template-columns:1fr;justify-items:center}}
 @media (max-width:700px){.viewer iframe{height:60vh}.play{margin-left:0;width:100%;justify-content:center}}
 </style>
 </head>
@@ -70,6 +75,22 @@ footer{background:var(--ink);color:#C9CDD1;font-size:14px;padding:22px 0}
 </header>
 
 <main class="wrap">
+  <section aria-labelledby="h-qr">
+    <h2 id="h-qr">Juega desde tu celular</h2>
+    <div class="share">
+      <div id="qrBox" class="qr" role="img" aria-label="Código QR para abrir Ruta Segura"></div>
+      <div>
+        <p style="margin:0 0 10px;font-size:18px"><b>Escanea el código con la cámara</b> y juega en <a id="qrUrl" href="https://ruta-segura-woad.vercel.app">ruta-segura-woad.vercel.app</a>.</p>
+        <ul>
+          <li><b>Instálalo como app:</b> en el menú del navegador elige «Instalar» o «Agregar a pantalla de inicio».</li>
+          <li><b>Funciona sin internet:</b> después de abrirlo una vez, puedes jugar aunque se caiga el wifi de la feria.</li>
+          <li><b>Comparte tu resultado</b> al terminar cada nivel y reta a tus amigos.</li>
+        </ul>
+        <div class="actions" style="margin-top:14px"><a class="btn dark" href="afiche.html">Imprimir afiche con QR para el stand</a></div>
+      </div>
+    </div>
+  </section>
+
   <section aria-labelledby="h-docs">
     <h2 id="h-docs">Documentos del proyecto</h2>
     <div class="grid">
@@ -163,5 +184,15 @@ footer{background:var(--ink);color:#C9CDD1;font-size:14px;padding:22px 0}
 <footer>
   <div class="wrap">Escuela Profesional de Ingeniería de Sistemas · Universidad Nacional de San Agustín de Arequipa · Normas citadas del TUO del Reglamento Nacional de Tránsito (D.S. N.° 016-2009-MTC).</div>
 </footer>
+<script src="js/vendor/qrcode.js"></script>
+<script>
+(() => {
+  const URL_JUEGO = 'https://ruta-segura-woad.vercel.app';
+  try {
+    const qr = qrcode(0, 'M'); qr.addData(URL_JUEGO); qr.make();
+    document.getElementById('qrBox').innerHTML = qr.createSvgTag({ cellSize: 6, margin: 2, scalable: true });
+  } catch (e) { document.getElementById('qrBox').textContent = URL_JUEGO; }
+})();
+</script>
 </body>
 </html>
