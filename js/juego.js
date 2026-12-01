@@ -497,13 +497,18 @@ function showLesson(kind, why) {
     `${$('lTitle').textContent}. ` +
     `${$('lNorm').textContent}. ` +
     `${$('lWhy').textContent}. ` +
-    `Referencia normativa: ${$('lRef').textContent}`
+    `Referencia normativa: ${$('lRef').textContent}`,
+    true                                  // prioridad: la lección no debe silenciarse por el aviso de infracción
   );
-  clearTimeout(lessonTimer); lessonTimer = setTimeout(closeLesson, 6000);
+  // Con lectura en voz alta, la lección se muestra más tiempo para alcanzar a escucharla
+  const conVoz = window.RSA?.voice ?? false;
+  bar.style.animationDuration = conVoz ? '18s' : '';
+  clearTimeout(lessonTimer); lessonTimer = setTimeout(closeLesson, conVoz ? 18000 : 6000);
 }
 function closeLesson() {
   if (state !== 'lesson') return;
   clearTimeout(lessonTimer);
+  if (window.RSA?.voice && window.speechSynthesis) speechSynthesis.cancel();   // al cerrar la lección, se calla
   if (g.pendingEnd) { finish(false); return; }
   state = 'playing'; show(null);
 }
@@ -1282,6 +1287,7 @@ function fastenBelt() {
 
 /* ---------- actualización del modo conductor ---------- */
 function dUpdate(dt) {
+  dt *= (window.RSA?.speed ?? 1);       // velocidad accesible también en modo conductor
   g.time += dt; g.play += dt;
   dTraffic(dt); dNpc(dt); updateEffects(dt);
   if (g.distractT > 0) { g.distractT -= dt; if (g.distractT <= 0) $('phoneBig').classList.remove('show'); }
@@ -1941,9 +1947,10 @@ function finish(won) {
   $('againBtn').classList.toggle('primary', !hasNext); $('againBtn').style.margin = '0';
   renderResultsRank();
   show('results');
+  if (window.RSE) RSE.afterGame({ modo: MODE, nivel: lvl, won, puntos: g.score, nota: drive ? nota : '' });   // evaluación con usuarios
 }
 
-$('playBtn').onclick = () => { if (MODE === 'examen') { ensureAudio(); SFX.click(); if (window.RSExam) window.RSExam.start(selExam === 1 ? 'simulacro' : 'practica'); } else startLevel(selLevel); };
+$('playBtn').onclick = () => { if (MODE === 'examen') { ensureAudio(); SFX.click(); if (window.RSExam) window.RSExam.start(selExam === 1 ? 'simulacro' : 'practica'); } else if (!(window.RSE && RSE.gate(() => startLevel(selLevel)))) startLevel(selLevel); };
 $('beltBtn').onclick = () => { ensureAudio(); fastenBelt(); };
 $('goBtn').onclick = countdown;
 $('nextBtn').onclick = () => { selLevel = Math.min(LVI + 1, curList().length - 1); startLevel(selLevel); };
@@ -1977,7 +1984,7 @@ addEventListener('keydown', e => {
   if (state === 'playing' && notif && (e.code === 'KeyQ' || e.code === 'KeyE')) { resolveNotif(e.code === 'KeyQ' ? 'guardar' : 'ver'); return; }
   if (state === 'playing' && MODE === 'conductor' && e.code === 'KeyC') { fastenBelt(); return; }
   if (state === 'playing' && MODE === 'conductor' && e.code === 'Space') { e.preventDefault(); keys.brake = true; return; }
-  if (state === 'exam') return;
+  if (state === 'exam' || state === 'eval') return;
   if (e.code === 'Escape') {
     e.preventDefault();
     if (state === 'playing') pauseGame();
@@ -2044,7 +2051,7 @@ let last = performance.now();
 function loop(now) {
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
   if (state === 'playing') (MODE === 'conductor' ? dUpdate : update)(dt);
-  else if (state === 'menu' || state === 'controls' || state === 'data' || state === 'intro' || state === 'boot' || state === 'exam') {
+  else if (state === 'menu' || state === 'controls' || state === 'data' || state === 'intro' || state === 'boot' || state === 'exam' || state === 'eval') {
     g.time += dt; if (MODE === 'conductor') dTraffic(dt); else updateTraffic(dt); updateEffects(dt);
   }
   else if (state === 'results') updateEffects(dt);
